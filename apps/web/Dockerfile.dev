@@ -1,0 +1,18 @@
+FROM oven/bun:1-slim
+WORKDIR /app
+
+COPY package.json bun.lock ./
+COPY apps/web/package.json ./apps/web/
+COPY packages/ui/package.json ./packages/ui/
+COPY packages/shared/package.json ./packages/shared/
+
+RUN bun install --frozen-lockfile
+
+COPY tsconfig.base.json ./
+COPY apps/web/ ./apps/web/
+COPY packages/ui/ ./packages/ui/
+COPY packages/shared/ ./packages/shared/
+
+EXPOSE 5173
+
+CMD ["bunx", "vite", "--host", "0.0.0.0", "--config", "apps/web/vite.config.ts"]

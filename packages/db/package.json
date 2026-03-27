@@ -1,0 +1,32 @@
+{
+  "name": "@quickstarter/db",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts",
+    "./repositories": "./src/repositories/index.ts",
+    "./repositories/*": "./src/repositories/*.ts"
+  },
+  "scripts": {
+    "db:push": "bun run db:push:sqlite",
+    "db:push:sqlite": "drizzle-kit push --config=drizzle.sqlite.config.ts",
+    "db:push:pg": "drizzle-kit push --config=drizzle.pg.config.ts",
+    "db:generate": "drizzle-kit generate --config=drizzle.sqlite.config.ts",
+    "db:generate:pg": "drizzle-kit generate --config=drizzle.pg.config.ts",
+    "db:migrate": "drizzle-kit migrate --config=drizzle.sqlite.config.ts",
+    "db:migrate:pg": "drizzle-kit migrate --config=drizzle.pg.config.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.38.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/pg": "^8.11.0",
+    "better-sqlite3": "^12.8.0",
+    "drizzle-kit": "^0.30.0"
+  }
+}

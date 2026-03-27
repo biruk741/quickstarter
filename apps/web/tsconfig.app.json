@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@quickstarter/ui/*": ["../../packages/ui/src/*"],
+      "@quickstarter/shared": ["../../packages/shared/src"],
+      "@quickstarter/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
+  "references": [
+    { "path": "../../packages/ui/tsconfig.json" },
+    { "path": "../../packages/shared/tsconfig.json" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "quickstarter",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun --filter '*' --parallel dev",
+    "dev:web": "bun --filter '@quickstarter/web' dev",
+    "dev:api": "bun --filter '@quickstarter/api' dev",
+    "build": "bun --filter '*' build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "db:push": "bun --filter '@quickstarter/db' db:push",
+    "db:generate": "bun --filter '@quickstarter/db' db:generate",
+    "db:migrate": "bun --filter '@quickstarter/db' db:migrate",
+    "docker:dev": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:prod": "docker compose -f docker/docker-compose.prod.yml up -d --build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.0",
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  }
+}

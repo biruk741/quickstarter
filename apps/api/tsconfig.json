@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@quickstarter/db": ["../../packages/db/src"],
+      "@quickstarter/db/*": ["../../packages/db/src/*"],
+      "@quickstarter/shared": ["../../packages/shared/src"],
+      "@quickstarter/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    { "path": "../../packages/db/tsconfig.json" },
+    { "path": "../../packages/shared/tsconfig.json" }
+  ]
+}

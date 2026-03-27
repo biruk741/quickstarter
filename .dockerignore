@@ -1,0 +1,15 @@
+node_modules
+.git
+.env
+.env.*
+*.db
+*.db-journal
+dist
+build
+.vite
+.vscode
+*.md
+*.log
+docker
+.dockerignore
+Dockerfile*
